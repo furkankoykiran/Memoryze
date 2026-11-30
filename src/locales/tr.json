@@ -113,6 +113,23 @@
         },
         "footer": {
             "rights": "© 2024 Memoryze. Tüm hakları saklıdır."
+        },
+        "faq": {
+            "title": "Memoryze hakkında sorular",
+            "items": [
+                {
+                    "question": "Memoryze nedir?",
+                    "answer": "Memoryze, bilgi kartlarını kümeler halinde düzenler ve aralıklı tekrar oturumlarını planlar. Tekrar oturumları için JavaScript, çalışma verilerini eşitlemek için bir hesap gerekir."
+                },
+                {
+                    "question": "Kaynak kodu açık mı?",
+                    "answer": "Evet. Kaynak kodu MIT lisansıyla GitHub üzerinde yayımlanır. Uygulama Türkçe ve İngilizceyi destekler."
+                },
+                {
+                    "question": "Memoryze telefonda kullanılabilir mi?",
+                    "answer": "Arayüz farklı ekran boyutlarına uyumludur ve mobil tarayıcıda kullanılabilir. Tekrar oturumları JavaScript, veri eşitleyen özellikler ise bağlantı gerektirir."
+                }
+            ]
         }
     },
     "nav": {

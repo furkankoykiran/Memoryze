@@ -1,5 +1,5 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Layout } from './components/Layout';
 import { Landing } from './pages/Landing';
@@ -73,10 +73,8 @@ const PublicRoute = ({ children }: { children: React.ReactNode }) => {
   return <PublicLayout>{children}</PublicLayout>;
 };
 
-function App() {
+export function AppRoutes() {
   return (
-    <AuthProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Suspense
           fallback={
             <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white">
@@ -87,6 +85,7 @@ function App() {
           <Routes>
             {/* Landing Page (Has its own layout structure in Landing.tsx) */}
             <Route path="/" element={<Landing />} />
+            <Route path="/tr" element={<Landing />} />
 
             {/* Auth Page */}
             <Route path="/auth" element={
@@ -120,8 +119,40 @@ function App() {
                 <Review />
               </ProtectedRoute>
             } />
+            <Route path="*" element={
+              <PublicLayout>
+                <main className="flex-1 pt-32 pb-20 px-6 text-center text-white">
+                  <h1 className="text-3xl font-bold mb-4">Page not found</h1>
+                  <a className="text-indigo-300 underline" href={import.meta.env.BASE_URL}>
+                    Back to Memoryze
+                  </a>
+                </main>
+              </PublicLayout>
+            } />
           </Routes>
         </Suspense>
+  );
+}
+
+export function RouteIndexing() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.querySelector('meta[name="robots"]')?.setAttribute(
+      'content',
+      ['/', '/tr', '/tr/'].includes(pathname)
+        ? 'index, follow, max-image-preview:large, max-snippet:-1'
+        : 'noindex, follow'
+    );
+  }, [pathname]);
+  return null;
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
+        <RouteIndexing />
+        <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
   );

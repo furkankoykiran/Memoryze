@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/postbuild.js && node scripts/verify-build.js",
+    "build": "vite build --configLoader runner && vite build --ssr src/entry-server.tsx --outDir dist-ssr --configLoader runner && node scripts/postbuild.js && node scripts/verify-build.js",
     "verify": "node scripts/verify-build.js",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.94.1",

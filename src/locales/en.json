@@ -113,6 +113,23 @@
         },
         "footer": {
             "rights": "© 2024 Memoryze. All rights reserved."
+        },
+        "faq": {
+            "title": "Questions about Memoryze",
+            "items": [
+                {
+                    "question": "What is Memoryze?",
+                    "answer": "Memoryze organises flashcards into clusters and schedules spaced-repetition reviews. JavaScript is needed for review sessions, and an account is needed to sync your study data."
+                },
+                {
+                    "question": "Is the source code available?",
+                    "answer": "Yes. The source code is available on GitHub under the MIT licence. The application supports English and Turkish."
+                },
+                {
+                    "question": "Can I use Memoryze on a phone?",
+                    "answer": "The interface is responsive and can be used in a mobile browser. Review sessions need JavaScript and features that sync data need a connection."
+                }
+            ]
         }
     },
     "nav": {

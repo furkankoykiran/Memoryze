@@ -1,20 +1,21 @@
 #!/usr/bin/env node
 
 /**
- * Finish the GitHub Pages artifact: GitHub Pages serves 404.html for unknown
- * paths, so it must be the same hashed bundle as index.html for client-side
- * routes to work. .nojekyll keeps Jekyll from touching the files.
+ * Finish the GitHub Pages artifact: public EN/TR pages are prerendered.
+ * Known account routes receive a noindex shell; genuinely unknown paths keep
+ * HTTP 404 with the same hashed application bundle. No private data is rendered.
  */
 
-import { copyFile, writeFile } from 'node:fs/promises';
+import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { prerender } from './prerender.js';
 
 const DIST = resolve('dist');
 
 async function main() {
-  await copyFile(resolve(DIST, 'index.html'), resolve(DIST, '404.html'));
+  await prerender(DIST);
   await writeFile(resolve(DIST, '.nojekyll'), '');
-  console.log('Wrote dist/404.html and dist/.nojekyll.');
+  console.log('Prerendered EN/TR public pages; wrote noindex account routes, fallback and discovery files.');
 }
 
 main().catch((error) => {

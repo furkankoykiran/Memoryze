@@ -20,6 +20,33 @@ const exists = (file) =>
 async function main() {
   const html = await read('index.html');
   const problems = [];
+  for (const [language, file] of [['en', 'index.html'], ['tr', 'tr/index.html']]) {
+    const page = await read(file);
+    const translations = JSON.parse(await fs.readFile(resolve('src/locales/' + language + '.json'), 'utf8'));
+    if (!page.includes('<html lang="' + language + '">')) problems.push(file + ': language does not match URL');
+    if (!page.includes('data-prerendered="true"') || !page.includes('<main')) {
+      problems.push(file + ': public content is not prerendered');
+    }
+    if (!page.includes(translations.landing.heroTitle)) problems.push(file + ': public heading is missing');
+    for (const item of translations.landing.faq.items) {
+      const body = page.split('</head>')[1] || '';
+      if (!body.includes(item.question) || !body.includes(item.answer)) {
+        problems.push(file + ': structured FAQ must also appear in the visible HTML');
+      }
+    }
+    const canonical = 'https://furkankoykiran.com.tr/Memoryze/' + (language === 'tr' ? 'tr/' : '');
+    if (!page.includes('rel="canonical" href="' + canonical + '"')) problems.push(file + ': wrong canonical');
+    if (!page.includes('hreflang="tr" href="https://furkankoykiran.com.tr/Memoryze/tr/"')) {
+      problems.push(file + ': Turkish alternate URL is missing');
+    }
+  }
+  for (const file of ['auth/index.html', 'dashboard/index.html', 'update-password/index.html', '404.html']) {
+    const page = await read(file);
+    if (!/name="robots" content="noindex, follow"/.test(page)) problems.push(file + ': must be noindex');
+    if (page.includes('FAQPage') || page.includes('rel="canonical"')) {
+      problems.push(file + ': account/fallback must not inherit public FAQ or canonical');
+    }
+  }
 
   if (!html.includes('<html lang="en">')) problems.push('document language must be English');
   if (!/<title>[^<]{10,}<\/title>/.test(html)) problems.push('title is missing');
@@ -38,6 +65,12 @@ async function main() {
 
   const required = [
     '404.html',
+    'auth/index.html',
+    'dashboard/index.html',
+    'update-password/index.html',
+    'tr/index.html',
+    'tr/index.md',
+    'index.md',
     '.nojekyll',
     'robots.txt',
     'sitemap.xml',
